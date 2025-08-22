@@ -1,15 +1,38 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <title>Transcriptor de Voz</title>
-    <link rel="stylesheet" href="/styles.css" />
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>ResuMed</title>
 </head>
-    <body>
-        <h1> Transcriptor de Voz</h1>
-        <button id="btn">Iniciar</button>
-        <p id="texto"></p>
+<link rel="stylesheet" href="styles.css">
+<script src="script.js" defer></script>
+<body>
+  <header>Consultas Médicas</header>
 
-     <script src="/script.js"></script>
-    </body>
+  <main>
+    <!-- Panel izquierdo -->
+    <section class="left">
+      <h1 class="hero-title">Optimiza tu tiempo, enfócate en tus pacientes.</h1>
+      <p class="hero-sub">Usa tu voz para generar resúmenes clínicos rápidamente.</p>
+
+      <div class="btns">
+        <button id="btnStart">🎤 Iniciar</button>
+        <button id="btnPause" style="display:none">⏸️ Pausar</button>
+        <button id="btnResume" style="display:none;">Reanudar Grabación</button>
+        <button id="btnSave"  style="display:none">💾 Guardar</button>
+        <button id="btnNew">Nueva Grabación</button>
+      </div>
+
+      <div class="status" id="status"></div>
+      <p class="muted">Consejo: funciona mejor en Chrome de escritorio. Permite el acceso al micrófono.</p>
+    </section>
+
+    <!-- Panel derecho -->
+    <section class="right">
+      <h2>Historial de Resúmenes</h2>
+      <div id="historial"></div>
+    </section>
+  </main>
+</body>
 </html>

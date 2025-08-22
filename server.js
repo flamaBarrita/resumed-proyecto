@@ -1,43 +1,34 @@
 const express = require('express');
-const fs = require('fs').promises;
-const path = require('path');
+const multer = require('multer')
+const fs = require("fs");
+const OpenAI = require ('openai')
+require('dotenv').config();
+
+
 
 const app = express();
+const upload = multer({ dest: "uploads/" });
 
-// 1) Archivos estáticos
-app.use(express.static('public'));
+const client = new OpenAI({
+  apiKey: process.env.OPENAI_API_KEY
+});
 
-// 2) Parseo de JSON (sustituye body-parser.json())
-app.use(express.json());
+app.use(express.static("public"));
 
-// 3) Ruta del archivo de salida
-const archivo = path.join(__dirname, 'transcripciones.txt');
-
-// 4) Endpoint para guardar transcripciones
-app.post('/transcripcion', async (req, res) => {
+app.post("/transcribir", upload.single("audio"), async (req, res) => {
   try {
-    const texto = (req.body?.texto ?? '').toString();
-    const limpio = texto.replace(/[\r\n]+/g, ' ').trim();
+    const transcription = await client.audio.transcriptions.create({
+      file: fs.createReadStream(req.file.path),
+      model: "whisper-1",
+      language: "es"
+    });
 
-    if (!limpio) {
-      return res.json({ mensaje: 'No se recibió texto para guardar' });
-    }
-
-    const fecha = new Date().toLocaleString(); // usa la locale del SO
-    const linea = `[${fecha}] ${limpio}\n`;
-
-    await fs.appendFile(archivo, linea, { encoding: 'utf8' });
-
-    return res.json({ mensaje: 'Texto guardado correctamente' });
+    fs.unlinkSync(req.file.path); // limpiar archivo temporal
+    res.json({ texto: transcription.text });
   } catch (err) {
-    console.error('Error al guardar:', err);
-    return res.status(500).json({ mensaje: 'Error al guardar' });
+    console.error(err);
+    res.status(500).json({ error: "Error en transcripción" });
   }
 });
 
-// 5) Arranque del servidor
-const PORT = process.env.PORT || 3000;
-app.listen(PORT, () => {
-  console.log(`Servidor corriendo en http://localhost:${PORT}`);
-  console.log(`Las transcripciones se guardarán en: ${archivo}`);
-});
+app.listen(3000, () => console.log("🚀 Servidor en http://localhost:3000"));
