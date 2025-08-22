@@ -1,7 +1,7 @@
 const express = require('express');
 const fs = require('fs').promises;
 const path = require('path');
-
+const mysql = require('mysql');
 const app = express();
 
 // 1) Archivos estáticos
@@ -12,6 +12,21 @@ app.use(express.json());
 
 // 3) Ruta del archivo de salida
 const archivo = path.join(__dirname, 'transcripciones.txt');
+
+
+const db = mysql.createConnection({
+    host: 'localhost',
+    user: 'root',
+    password: '',
+    database: 'resumed'
+});
+
+
+
+db.connect((err) => {
+    if (err) throw err;
+    console.log('Conectado a la base de datos MySQL');
+});
 
 // 4) Endpoint para guardar transcripciones
 app.post('/transcripcion', async (req, res) => {

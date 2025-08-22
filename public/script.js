@@ -48,3 +48,9 @@ btn.addEventListener('click', () => {
         btn.textContent = 'Reanudar';
     }
 });
+
+// Cuando inicias escucha:
+document.body.classList.add('listening');
+
+// Cuando pausas o se detiene:
+document.body.classList.remove('listening');
