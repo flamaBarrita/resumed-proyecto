@@ -49,3 +49,25 @@
     font-size:.9rem; white-space:pre-wrap; max-height:160px; overflow:auto;
   }
   .muted{ color:#667085; font-size:.92rem }
+
+
+  .field{
+    display:flex; flex-direction:column; margin-bottom:12px;
+  }
+
+  input{
+    padding:10px; border:1px solid #ccc; border-radius:8px; font-size:1rem;
+    transition:border-color .2s;
+  }
+  select{
+    padding:10px; border:1px solid #ccc; border-radius:8px; font-size:1rem;
+    transition:border-color .2s;
+  }
+
+
+  .historial-item {
+  border: none;
+}
+.historial-item:focus {
+  outline: none;
+}
