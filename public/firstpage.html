@@ -7,6 +7,9 @@
 </head>
 <link rel="stylesheet" href="styles.css">
 <script src="script.js" defer></script>
+<!-- Material Symbols -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" />
+
 <body>
   <header>Consultas Médicas</header>
 
@@ -53,11 +56,22 @@
         <p class="hero-sub">Usa tu voz para generar resúmenes clínicos rápidamente.</p>
 
         <div class="btns">
-            <button id="btnStart"> Iniciar</button>
-            <button id="btnPause" style="display:none">Pausar</button>
-            <button id="btnResume" style="display:none;">Reanudar</button>
-            <button id="btnSave"  style="display:none">Guardar</button>
-            <button id="btnNew">Nueva Grabación</button>
+            <button id="btnStart">
+               <span class="material-symbols-outlined">play_arrow</span>
+            </button>
+            
+            <button id="btnPause" style="display:none">
+                <span class="material-symbols-outlined">pause</span>
+            </button>
+            <button id="btnResume" style="display:none;">
+                <span class="material-symbols-outlined">resume</span>
+            </button>
+            <button id="btnSave"  style="display:none">
+                <span class="material-symbols-outlined">download</span>
+            </button>
+            <button id="btnNew"> 
+                <span class="material-symbols-outlined">new_window</span>
+            </button>
         </div>
 
         <div class="status" id="status"></div>

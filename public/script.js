@@ -382,7 +382,7 @@ async function guardar() {
     const p2 = await r2.json();
     if (p2.error) throw new Error(p2.error);
 
-    statusEl.textContent = `Consulta guardada (id ${p2.id_consulta})`;
+    statusEl.textContent = `Consulta guardada (id ${p2.id_paciente})`;
   } catch (err) {
     console.error(err);
     statusEl.textContent = 'Error al guardar la consulta';
@@ -451,10 +451,9 @@ async function mostrarDetalleConsulta(id) {
       <div class="item-fecha">${fecha}</div>
       <div class="item-texto"><strong>${escapeHtml(data.paciente_nombre || '(Sin nombre)')}</strong></div>
 
-      <div class="item-texto" style="margin-top:8px;"><strong>Resumen (JSON):</strong></div>
-      <div class="transcripcion">${escapeHtml(JSON.stringify(data.resumen || {}, null, 2))}</div>
+      
 
-      <div class="item-texto" style="margin-top:8px;"><strong>Transcripción:</strong></div>
+      
       <div class="transcripcion">${escapeHtml(data.transcripcion || '')}</div>
 
       <div style="margin-top:10px;">
